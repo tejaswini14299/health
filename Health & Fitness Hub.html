@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<!-- saved from url=(0077)file:///C:/Users/teju1/OneDrive/Documents/health_fitness.html#workout-routine -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health &amp; Fitness Hub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0a0a0a;
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            padding: 2rem;
+            text-align: center;
+            border-bottom: 3px solid #e94560;
+        }
+
+        header h1 {
+            font-size: 3rem;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 0.5rem;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: #aaa;
+        }
+
+        /* Navigation */
+        nav {
+            background: #1a1a1a;
+            padding: 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 2px solid #e94560;
+        }
+
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        nav a:hover {
+            background: #e94560;
+            color: #fff;
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Sections */
+        section {
+            background: #1a1a1a;
+            margin: 2rem 0;
+            padding: 2rem;
+            border-radius: 10px;
+            border-left: 4px solid #e94560;
+            transition: transform 0.3s ease;
+        }
+
+        section:hover {
+            transform: translateX(10px);
+        }
+
+        section h2 {
+            color: #e94560;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #333;
+            padding-bottom: 0.5rem;
+        }
+
+        section h3 {
+            color: #4ecca3;
+            font-size: 1.3rem;
+            margin: 1.5rem 0 0.5rem;
+        }
+
+        section p {
+            color: #ccc;
+            margin-bottom: 1rem;
+        }
+
+        section ul {
+            margin-left: 2rem;
+            color: #ccc;
+        }
+
+        section li {
+            margin: 0.5rem 0;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%);
+            padding: 4rem 2rem;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            color: #fff;
+            border: none;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 1rem auto;
+        }
+
+        /* Cards */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .card {
+            background: #252525;
+            padding: 1.5rem;
+            border-radius: 10px;
+            border: 1px solid #333;
+        }
+
+        .card h4 {
+            color: #4ecca3;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* BMI Calculator */
+        .bmi-calculator {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            padding: 2rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+        }
+
+        .bmi-calculator input {
+            width: 100%;
+            padding: 0.8rem;
+            margin: 0.5rem 0;
+            border: 2px solid #333;
+            border-radius: 5px;
+            background: #0a0a0a;
+            color: #fff;
+            font-size: 1rem;
+        }
+
+        .bmi-calculator button {
+            width: 100%;
+            padding: 1rem;
+            background: #e94560;
+            color: #fff;
+            border: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .bmi-calculator button:hover {
+            background: #ff6b6b;
+        }
+
+        #bmi-result {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            border-radius: 5px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .bmi-underweight { background: #3498db; }
+        .bmi-normal { background: #27ae60; }
+        .bmi-overweight { background: #f39c12; }
+        .bmi-obese { background: #e74c3c; }
+
+        /* Workout Routine */
+        .workout-day {
+            background: #252525;
+            padding: 1.5rem;
+            margin: 1rem 0;
+            border-radius: 10px;
+            border-left: 4px solid #4ecca3;
+        }
+
+        .workout-day h4 {
+            color: #4ecca3;
+            font-size: 1.3rem;
+        }
+
+        .workout-day ul {
+            margin-top: 0.5rem;
+        }
+
+        /* Tips Box */
+        .tip-box {
+            background: #2d2d2d;
+            padding: 1rem;
+            border-radius: 5px;
+            margin: 1rem 0;
+            border-left: 4px solid #ffd700;
+        }
+
+        .tip-box::before {
+            content: "💡 ";
+        }
+
+        /* Footer */
+        footer {
+            background: #1a1a1a;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 3rem;
+            border-top: 3px solid #e94560;
+        }
+
+        footer p {
+            color: #888;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            header h1 {
+                font-size: 2rem;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .container {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Health &amp; Fitness Hub</h1>
+        <p>Your Complete Guide to a Healthier Lifestyle</p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="file:///C:/Users/teju1/OneDrive/Documents/health_fitness.html#importance-exercise">Exercise</a></li>
+            <li><a href="file:///C:/Users/teju1/OneDrive/Documents/health_fitness.html#healthy-diet">Healthy Diet</a></li>
+            <li><a href="file:///C:/Users/teju1/OneDrive/Documents/health_fitness.html#fitness-tips">Fitness Tips</a></li>
+            <li><a href="file:///C:/Users/teju1/OneDrive/Documents/health_fitness.html#workout-routine">Workout Routine</a></li>
+            <li><a href="file:///C:/Users/teju1/OneDrive/Documents/health_fitness.html#bmi">BMI</a></li>
+            <li><a href="file:///C:/Users/teju1/OneDrive/Documents/health_fitness.html#sleep">Sleep</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <!-- Hero Section -->
+        <div class="hero">
+            <h2>Welcome to Your Health Journey</h2>
+            <p>Discover the keys to a healthier, happier life through proper exercise, nutrition, and lifestyle choices.</p>
+        </div>
+
+        <!-- Importance of Exercise -->
+        <section id="importance-exercise">
+            <h2>🏃 Importance of Exercise</h2>
+            
+            <h3>Why Exercise Matters</h3>
+            <p>Regular physical activity is one of the most important things you can do for your health. Being physically active can improve your brain health, help manage weight, reduce the risk of disease, strengthen bones and muscles, and improve your ability to do everyday activities.</p>
+            
+            <h3>Key Benefits of Regular Exercise</h3>
+            <div class="card-grid">
+                <div class="card">
+                    <h4>❤️ Cardiovascular Health</h4>
+                    <p>Exercise strengthens the heart, improves blood circulation, and reduces the risk of heart disease and stroke.</p>
+                </div>
+                <div class="card">
+                    <h4>🧠 Mental Health</h4>
+                    <p>Physical activity releases endorphins that help reduce stress, anxiety, and depression while boosting mood and self-esteem.</p>
+                </div>
+                <div class="card">
+                    <h4>⚖️ Weight Management</h4>
+                    <p>Exercise helps burn calories and build muscle, making it easier to maintain a healthy weight.</p>
+                </div>
+                <div class="card">
+                    <h4>🦴 Stronger Bones</h4>
+                    <p>Weight-bearing exercises help build and maintain bone density, preventing osteoporosis.</p>
+                </div>
+                <div class="card">
+                    <h4>😴 Better Sleep</h4>
+                    <p>Regular exercise can help you fall asleep faster and enjoy deeper, more restorative sleep.</p>
+                </div>
+                <div class="card">
+                    <h4>💪 Increased Energy</h4>
+                    <p>Physical activity boosts energy levels by improving muscle strength and endurance.</p>
+                </div>
+            </div>
+
+            <h3>Recommended Exercise Guidelines</h3>
+            <ul>
+                <li><strong>Adults:</strong> At least 150 minutes of moderate aerobic activity or 75 minutes of vigorous activity per week</li>
+                <li><strong>Children:</strong> At least 60 minutes of moderate to vigorous activity daily</li>
+                <li><strong>Include:</strong> Muscle-strengthening activities at least 2 days per week</li>
+            </ul>
+        </section>
+
+        <!-- Healthy Diet -->
+        <section id="healthy-diet">
+            <h2>🥗 Healthy Diet</h2>
+            
+            <h3>What is a Healthy Diet?</h3>
+            <p>A healthy diet is one that provides the body with essential nutrition: fluids, adequate amino acids from protein, essential fatty acids, vitamins, minerals, and calories to maintain health and proper function. A healthy diet supports energy needs and provides for human nutrient requirements without the risk of nutrient deficiencies or excess.</p>
+            
+            <h3>Key Components of a Balanced Diet</h3>
+            <div class="card-grid">
+                <div class="card">
+                    <h4>🥬 Fruits &amp; Vegetables</h4>
+                    <p>Aim for 5+ servings daily. They provide vitamins, minerals, fiber, and antioxidants.</p>
+                </div>
+                <div class="card">
+                    <h4>🍞 Whole Grains</h4>
+                    <p>Choose whole wheat bread, brown rice, oats, and quinoa for sustained energy.</p>
+                </div>
+                <div class="card">
+                    <h4>🥩 Lean Proteins</h4>
+                    <p>Include fish, chicken, beans, lentils, nuts, and eggs for muscle repair and growth.</p>
+                </div>
+                <div class="card">
+                    <h4>🥛 Dairy Products</h4>
+                    <p>Milk, yogurt, and cheese provide calcium for strong bones and teeth.</p>
+                </div>
+                <div class="card">
+                    <h4>🫒 Healthy Fats</h4>
+                    <p>Include olive oil, avocados, nuts, and fatty fish for heart health.</p>
+                </div>
+                <div class="card">
+                    <h4>💧 Stay Hydrated</h4>
+                    <p>Drink at least 8 glasses of water daily for optimal body function.</p>
+                </div>
+            </div>
+
+            <h3>Foods to Limit</h3>
+            <ul>
+                <li>Processed foods high in sugar, salt, and unhealthy fats</li>
+                <li>Sugary drinks and sodas</li>
+                <li>Excessive alcohol consumption</li>
+                <li>Fried and fast foods</li>
+                <li>Refined carbohydrates (white bread, pastries)</li>
+            </ul>
+
+            <h3>Meal Planning Tips</h3>
+            <div class="tip-box">Plan your meals ahead of time to make healthier choices</div>
+            <div class="tip-box">Practice portion control - use smaller plates</div>
+            <div class="tip-box">Include a variety of colors in your meals for diverse nutrients</div>
+            <div class="tip-box">Read nutrition labels to make informed choices</div>
+        </section>
+
+        <!-- Fitness Tips for Students -->
+        <section id="fitness-tips">
+            <h2>🎓 Fitness Tips for Students</h2>
+            
+            <p>Being a student doesn't mean you have to sacrifice your health. With busy schedules and academic pressures, it's important to find balance. Here are essential fitness tips designed specifically for students:</p>
+            
+            <h3>Quick Tips for Busy Students</h3>
+            <div class="card-grid">
+                <div class="card">
+                    <h4>⏰ Schedule Workouts</h4>
+                    <p>Treat your workout like a class - schedule it and stick to it. Early morning or between classes works best.</p>
+                </div>
+                <div class="card">
+                    <h4>🏃 Active Commuting</h4>
+                    <p>Walk or bike to campus instead of driving. Every step counts toward your daily activity.</p>
+                </div>
+                <div class="card">
+                    <h4>📚 Study Break Workouts</h4>
+                    <p>Take 5-10 minute exercise breaks while studying. Do jumping jacks, stretches, or quick walks.</p>
+                </div>
+                <div class="card">
+                    <h4>🏋️ Campus Gym</h4>
+                    <p>Take advantage of your campus gym - most universities offer free or discounted access.</p>
+                </div>
+                <div class="card">
+                    <h4>🥗 Healthy Eating on Budget</h4>
+                    <p>Buy seasonal fruits, frozen vegetables, and cook in batches to save money and time.</p>
+                </div>
+                <div class="card">
+                    <h4>😴 Prioritize Sleep</h4>
+                    <p>Aim for 7-9 hours sleep. Lack of sleep affects both academic performance and fitness goals.</p>
+                </div>
+            </div>
+
+            <h3>Student-Friendly Home Workouts</h3>
+            <ul>
+                <li><strong>No equipment needed:</strong> Push-ups, squats, lunges, planks, and burpees</li>
+                <li><strong>Quick 15-minute routines:</strong> Perfect for between study sessions</li>
+                <li><strong>Online workout videos:</strong> Free YouTube workouts you can do in your dorm</li>
+                <li><strong>Study group active breaks:</strong> Suggest walking meetings instead of sitting</li>
+            </ul>
+
+            <div class="tip-box">Join a sports club or fitness class at school to stay motivated and make friends!</div>
+        </section>
+
+        <!-- Daily Workout Routine -->
+        <section id="workout-routine">
+            <h2>💪 Daily Workout Routine</h2>
+            
+            <p>A well-structured workout routine targets all major muscle groups and includes a mix of cardio, strength training, and flexibility exercises. Here's a comprehensive weekly plan:</p>
+            
+            <h3>Weekly Workout Schedule</h3>
+            
+            <div class="workout-day">
+                <h4>Monday - Chest &amp; Cardio</h4>
+                <ul>
+                    <li>Warm-up: 5-10 minutes jumping jacks or light jogging</li>
+                    <li>Push-ups: 3 sets of 12-15 reps</li>
+                    <li>Chest presses (if available): 3 sets of 10 reps</li>
+                    <li>Dips: 3 sets of 10-12 reps</li>
+                    <li>Cardio: 20-30 minutes running or cycling</li>
+                    <li>Cool-down: 5-10 minutes stretching</li>
+                </ul>
+            </div>
+            
+            <div class="workout-day">
+                <h4>Tuesday - Back &amp; Core</h4>
+                <ul>
+                    <li>Warm-up: 5-10 minutes dynamic stretches</li>
+                    <li>Pull-ups or bent-over rows: 3 sets of 10 reps</li>
+                    <li>Superman holds: 3 sets of 30 seconds</li>
+                    <li>Plank: 3 sets of 45-60 seconds</li>
+                    <li>Russian twists: 3 sets of 20 reps</li>
+                    <li>Cool-down: 5-10 minutes yoga stretches</li>
+                </ul>
+            </div>
+            
+            <div class="workout-day">
+                <h4>Wednesday - Active Recovery</h4>
+                <ul>
+                    <li>Light 30-minute walk or jog</li>
+                    <li>Full body stretching session</li>
+                    <li>Yoga or Pilates class</li>
+                    <li>Foam rolling for muscle recovery</li>
+                </ul>
+            </div>
+            
+            <div class="workout-day">
+                <h4>Thursday - Legs &amp; Glutes</h4>
+                <ul>
+                    <li>Warm-up: 5-10 minutes leg swings and lunges</li>
+                    <li>Squats: 4 sets of 12 reps</li>
+                    <li>Lunges: 3 sets of 12 reps each leg</li>
+                    <li>Deadlifts: 3 sets of 10 reps</li>
+                    <li>Calf raises: 3 sets of 15 reps</li>
+                    <li>Glute bridges: 3 sets of 15 reps</li>
+                </ul>
+            </div>
+            
+            <div class="workout-day">
+                <h4>Friday - Upper Body &amp; Cardio</h4>
+                <ul>
+                    <li>Warm-up: 5-10 minutes arm circles</li>
+                    <li>Shoulder presses: 3 sets of 10 reps</li>
+                    <li>Bicep curls: 3 sets of 12 reps</li>
+                    <li>Tricep dips: 3 sets of 12 reps</li>
+                    <li>Burpees: 3 sets of 10 reps</li>
+                    <li>HIIT: 15-20 minutes</li>
+                </ul>
+            </div>
+            
+            <div class="workout-day">
+                <h4>Saturday - Full Body</h4>
+                <ul>
+                    <li>Warm-up: 10 minutes light cardio</li>
+                    <li>Circuit training: 3 rounds</li>
+                    <li>10 pushups, 15 squats, 10 lunges, 30 sec plank</li>
+                    <li>Jump rope: 10 minutes</li>
+                    <li>Cool-down: Full body stretching</li>
+                </ul>
+            </div>
+            
+            <div class="workout-day">
+                <h4>Sunday - Rest Day</h4>
+                <ul>
+                    <li>Complete rest or light activity like walking</li>
+                    <li>Meal prep for the week</li>
+                    <li>Focus on sleep and recovery</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- BMI Information -->
+        <section id="bmi">
+            <h2>📊 Body Mass Index (BMI) Information</h2>
+            
+            <h3>What is BMI?</h3>
+            <p>Body Mass Index (BMI) is a measure of body fat based on height and weight that applies to adult men and women. It is calculated by dividing your weight in kilograms by your height in meters squared.</p>
+            
+            <h3>BMI Categories</h3>
+            <div class="card-grid">
+                <div class="card">
+                    <h4>Underweight</h4>
+                    <p>BMI: Less than 18.5</p>
+                    <p>May indicate malnutrition or underlying health issues.</p>
+                </div>
+                <div class="card">
+                    <h4>Normal Weight</h4>
+                    <p>BMI: 18.5 - 24.9</p>
+                    <p>Indicates a healthy weight range for your height.</p>
+                </div>
+                <div class="card">
+                    <h4>Overweight</h4>
+                    <p>BMI: 25 - 29.9</p>
+                    <p>May increase risk of health problems.</p>
+                </div>
+                <div class="card">
+                    <h4>Obese</h4>
+                    <p>BMI: 30 or higher</p>
+                    <p>Higher risk of weight-related health issues.</p>
+                </div>
+            </div>
+
+            <h3>BMI Calculator</h3>
+            <div class="bmi-calculator">
+                <label for="weight">Weight (kg):</label>
+                <input type="number" id="weight" placeholder="Enter your weight in kg">
+                
+                <label for="height">Height (cm):</label>
+                <input type="number" id="height" placeholder="Enter your height in cm">
+                
+                <button onclick="calculateBMI()">Calculate BMI</button>
+                
+                <div id="bmi-result"></div>
+            </div>
+
+            <h3>Important BMI Notes</h3>
+            <ul>
+                <li>BMI is a screening tool but doesn't directly measure body fat</li>
+                <li>Athletes with high muscle mass may have a high BMI but low body fat</li>
+                <li>Consult a healthcare provider for a complete health assessment</li>
+                <li>BMI should be considered along with other health markers</li>
+            </ul>
+        </section>
+
+        <!-- Importance of Sleep -->
+        <section id="sleep">
+            <h2>😴 Importance of Sleep</h2>
+            
+            <h3>Why Sleep Matters</h3>
+            <p>Sleep is essential for physical health, mental clarity, and emotional well-being. During sleep, your body works to support healthy brain function and maintain your physical health. Getting enough quality sleep at the right times can help protect your mental health, physical health, quality of life, and safety.</p>
+            
+            <h3>Benefits of Quality Sleep</h3>
+            <div class="card-grid">
+                <div class="card">
+                    <h4>🧠 Brain Function</h4>
+                    <p>Sleep improves learning, memory, problem-solving skills, and creativity.</p>
+                </div>
+                <div class="card">
+                    <h4>❤️ Heart Health</h4>
+                    <p>Quality sleep helps lower blood pressure and reduces risk of heart disease.</p>
+                </div>
+                <div class="card">
+                    <h4>🛡️ Immune System</h4>
+                    <p>During sleep, your immune system produces antibodies to fight illness.</p>
+                </div>
+                <div class="card">
+                    <h4>⚖️ Weight Management</h4>
+                    <p>Sleep affects hormones that control appetite and metabolism.</p>
+                </div>
+                <div class="card">
+                    <h4>😊 Emotional Health</h4>
+                    <p>Proper sleep helps regulate mood and reduces risk of depression and anxiety.</p>
+                </div>
+                <div class="card">
+                    <h4>💪 Physical Performance</h4>
+                    <p>Sleep improves athletic performance, coordination, and recovery.</p>
+                </div>
+            </div>
+
+            <h3>How Much Sleep Do You Need?</h3>
+            <ul>
+                <li><strong>Teenagers (14-17):</strong> 8-10 hours</li>
+                <li><strong>Young Adults (18-25):</strong> 7-9 hours</li>
+                <li><strong>Adults (26-64):</strong> 7-9 hours</li>
+                <li><strong>Older Adults (65+):</strong> 7-8 hours</li>
+            </ul>
+
+            <h3>Tips for Better Sleep</h3>
+            <div class="tip-box">Maintain a consistent sleep schedule - go to bed and wake up at the same time daily</div>
+            <div class="tip-box">Create a relaxing bedtime routine to signal your body it's time to sleep</div>
+            <div class="tip-box">Keep your bedroom cool, dark, and quiet for optimal sleep</div>
+            <div class="tip-box">Avoid screens (phones, tablets, computers) at least 1 hour before bed</div>
+            <div class="tip-box">Limit caffeine, especially in the afternoon and evening</div>
+            <div class="tip-box">Exercise regularly, but not too close to bedtime</div>
+            <div class="tip-box">Avoid large meals and alcohol close to bedtime</div>
+        </section>
+    </div>
+
+    <footer>
+        <p>© 2024 Health &amp; Fitness Hub. All Rights Reserved.</p>
+        <p>Stay Healthy, Stay Strong! 💪</p>
+    </footer>
+
+    <script>
+        function calculateBMI() {
+            const weight = parseFloat(document.getElementById('weight').value);
+            const height = parseFloat(document.getElementById('height').value) / 100;
+            const resultDiv = document.getElementById('bmi-result');
+
+            if (!weight || !height || weight <= 0 || height <= 0) {
+                resultDiv.innerHTML = 'Please enter valid weight and height values.';
+                resultDiv.className = '';
+                return;
+            }
+
+            const bmi = (weight / (height * height)).toFixed(1);
+            let category = '';
+            let categoryClass = '';
+
+            if (bmi < 18.5) {
+                category = 'Underweight';
+                categoryClass = 'bmi-underweight';
+            } else if (bmi >= 18.5 && bmi < 25) {
+                category = 'Normal Weight';
+                categoryClass = 'bmi-normal';
+            } else if (bmi >= 25 && bmi < 30) {
+                category = 'Overweight';
+                categoryClass = 'bmi-overweight';
+            } else {
+                category = 'Obese';
+                categoryClass = 'bmi-obese';
+            }
+
+            resultDiv.innerHTML = `
+                <p style="font-size: 1.5rem; margin-bottom: 0.5rem;">Your BMI: ${bmi}</p>
+                <p style="font-size: 1.2rem;">Category: ${category}</p>
+            `;
+            resultDiv.className = categoryClass;
+        }
+    </script>
+
+
+
+</body></html>
